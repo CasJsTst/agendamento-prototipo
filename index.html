@@ -3,83 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Protótipo de agendamento</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<title>Bia Bela agendamento (teste)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="imagens/biabela/site/icone.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light;--azul:#17306b;--azul2:#24479a;--verm:#c8322b;--ink:#141a2b;--sub:#505a72;--linha:#d5dae6;--claro:#eaf0fc;--bg:#fff}
+:root{color-scheme:light;--marrom:#5a3322;--marrom2:#7d4e35;--ouro:#946716;--ouro2:#c99a3b;--erro:#b3302a;--ink:#33211a;--sub:#6b5649;--linha:#e8dcd2;--claro:#faf1ea;--bg:#fff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
 h1{font-size:clamp(34px,6vw,52px)}h2{font-size:30px}h3{font-size:21px}
 p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border:1px solid var(--linha);background:#fff;border-radius:8px;padding:8px 16px;font-weight:600}
-button:hover:not(:disabled){border-color:var(--azul)}
+button:hover:not(:disabled){border-color:var(--marrom)}
 button:disabled{opacity:.45;cursor:not-allowed}
-:focus-visible{outline:3px solid #6f9bff;outline-offset:2px}
-.pri{background:var(--verm);border-color:var(--verm);color:#fff}.pri:hover:not(:disabled){background:#a92620;border-color:#a92620}
-.link{border:0;background:none;color:var(--azul2);padding:8px 0;text-decoration:underline}
-.perigo{color:var(--verm)}
-input,select,textarea{width:100%;min-height:44px;border:1px solid #98a2b9;border-radius:8px;padding:8px 12px;background:#fff}
-input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--azul);flex:none}
+:focus-visible{outline:3px solid #c99a3b;outline-offset:2px}
+.pri{background:var(--ouro);border-color:var(--ouro);color:#fff}.pri:hover:not(:disabled){background:#785210;border-color:#785210}
+.link{border:0;background:none;color:var(--marrom2);padding:8px 0;text-decoration:underline}
+.perigo{color:var(--erro)}
+input,select,textarea{width:100%;min-height:44px;border:1px solid #a8917f;border-radius:8px;padding:8px 12px;background:#fff}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--marrom);flex:none}
 label{display:block;font-weight:600}label.ck{display:flex;gap:10px;align-items:center;font-weight:500;min-height:44px}
 .sub{color:var(--sub)}.peq{font-size:14px}
 .w{max-width:1080px;margin:auto;padding-inline:max(16px,3vw)}
 .demo{background:var(--ink);color:#fff;font-size:14px}
 .demo .w{display:flex;gap:8px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:8px}
-.modo{display:flex;gap:4px}.modo button{background:none;color:#fff;border-color:#5a6480}.modo [aria-pressed=true]{background:#fff;color:var(--ink)}
-.topo{background:var(--azul);color:#fff;position:relative;overflow:hidden}
-.topo .w{padding-block:36px;padding-right:130px}
-.topo p{color:#d6e0fa;margin-top:8px}
-.poste{position:absolute;right:max(24px,calc(50% - 510px));top:-20px;bottom:-20px;width:62px;border-inline:5px solid #dfe6f7;background:repeating-linear-gradient(-45deg,#fff 0 18px,var(--verm) 18px 36px,#fff 36px 54px,#5a86e8 54px 72px)}
-.poste::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0005,#fff5 35%,#0000 60%,#0006)}
+.modo{display:flex;gap:4px}.modo button{background:none;color:#fff;border-color:#8a6f60}.modo [aria-pressed=true]{background:#fff;color:var(--ink)}
+.topo{background:#efe5e0;border-bottom:1px solid var(--linha)}
+.topo img{display:block;width:100%;height:clamp(190px,32vw,360px);object-fit:cover;object-position:center top}
+.topo p{background:var(--marrom);color:#fff;text-align:center;padding:10px 16px}
+.emp{background:var(--claro);border-bottom:1px solid var(--linha)}.emp img{display:block;height:84px;padding-block:10px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.prov{color:var(--ouro);font-weight:600}
 .abas{border-bottom:1px solid var(--linha);background:#fff;position:sticky;top:0;z-index:3}
 .abas .w{display:flex;gap:4px}
-.abas button{border:0;border-radius:0;border-bottom:3px solid transparent;padding:12px 14px}.abas [aria-current]{border-color:var(--verm);color:var(--azul)}
+.abas button{border:0;border-radius:0;border-bottom:3px solid transparent;padding:12px 14px}.abas [aria-current]{border-color:var(--ouro2);color:var(--marrom)}
 main{padding-block:28px 140px}
 .passos{display:flex;gap:6px;margin-bottom:22px;padding:0;list-style:none}
-.passos li{flex:1;border-top:5px solid var(--linha);padding-top:6px;font-size:14px;color:var(--sub)}.passos .ok{border-color:var(--azul)}.passos .at{color:var(--ink);font-weight:600}
+.passos li{flex:1;border-top:5px solid var(--linha);padding-top:6px;font-size:14px;color:var(--sub)}.passos .ok{border-color:var(--marrom)}.passos .at{color:var(--ink);font-weight:600}
 .cab{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}
 .cats{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border-radius:22px}.chip[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
+.chip{border-radius:22px}.chip[aria-pressed=true]{background:var(--marrom);color:#fff;border-color:var(--marrom)}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}
 .item{display:grid;grid-template-columns:64px 1fr 26px;gap:14px;align-items:center;text-align:left;padding:12px;font-weight:400}
-.item svg{width:64px;height:64px;background:var(--claro);border-radius:6px;color:var(--azul)}
-.item strong{font-size:17px;display:block;line-height:1.25}.item b{color:var(--azul)}
-.item[aria-pressed=true]{border-color:var(--azul);background:var(--claro);box-shadow:inset 0 0 0 1px var(--azul)}
-.marca{width:26px;height:26px;border:2px solid #98a2b9;border-radius:6px;display:grid;place-items:center;color:#fff}
-[aria-pressed=true]>.marca{background:var(--azul);border-color:var(--azul)}
-.av{width:64px;height:64px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font:700 24px "Barlow Condensed",sans-serif}
-.barra{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--linha);box-shadow:0 -4px 18px #141a2b1c;z-index:4}
-.barra .w{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:12px}.barra strong{font-size:19px}
+.item svg{width:64px;height:64px;background:var(--claro);border-radius:6px;color:var(--marrom)}
+.item strong{font-size:17px;display:block;line-height:1.25}.item b{color:var(--marrom)}
+.item[aria-pressed=true]{border-color:var(--marrom);background:var(--claro);box-shadow:inset 0 0 0 1px var(--marrom)}
+.marca{width:26px;height:26px;border:2px solid #a8917f;border-radius:6px;display:grid;place-items:center;color:#fff}
+[aria-pressed=true]>.marca{background:var(--marrom);border-color:var(--marrom)}
+.av{width:64px;height:64px;border-radius:50%;background:var(--marrom);color:#fff;display:grid;place-items:center;font:400 22px Marcellus,Georgia,serif}
+.barra{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--linha);box-shadow:0 -4px 18px #33211a1c;z-index:4}
+.barra .pe{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:12px}.barra strong{font-size:19px}
+.sels{padding-top:12px}.sels h3{font-size:18px}.sels ul{list-style:none;margin:6px 0 0;padding:0;max-height:min(180px,26vh);overflow-y:auto}
+.sels li{display:grid;grid-template-columns:1fr auto 44px;gap:10px;align-items:center;border-bottom:1px solid var(--linha);line-height:1.25}.sels li .sub{font-size:14px;text-align:right}
+.sels li button{border:0;background:none;font-size:24px;line-height:1;padding:0;color:var(--erro)}
+main:has(.sels){padding-bottom:340px}
 .dias{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;margin-bottom:12px}
-.dias button{flex:none;width:68px;padding:8px 4px;line-height:1.2}.dias b{display:block;font:700 25px "Barlow Condensed",sans-serif}.dias small{font-size:13px;font-weight:500}
-.dias [aria-pressed=true],.horas [aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
+.dias button{flex:none;width:68px;padding:8px 4px;line-height:1.2}.dias b{display:block;font:400 24px Marcellus,Georgia,serif}.dias small{font-size:13px;font-weight:500}
+.dias [aria-pressed=true],.horas [aria-pressed=true]{background:var(--marrom);color:#fff;border-color:var(--marrom)}
 .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin:10px 0 24px}.horas button{padding:8px 4px}
 .form{display:grid;gap:16px;max-width:520px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .resumo{border:1px solid var(--linha);border-radius:8px;padding:18px;max-width:520px;margin-bottom:20px}
 .resumo dl{margin:0}.resumo dl div,.linha{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--linha)}.resumo dl div:last-child{border:0}dt{color:var(--sub)}dd{margin:0;text-align:right;font-weight:600}
 .zap{background:#e4f3e4;border-radius:4px 14px 14px;padding:14px 16px;max-width:420px;white-space:pre-line;margin:8px 0 22px}
-.aviso{background:#fff0ee;border:1px solid var(--verm);border-radius:8px;padding:12px 14px;margin-bottom:16px;max-width:640px}
+.aviso{background:#fff0ee;border:1px solid var(--erro);border-radius:8px;padding:12px 14px;margin-bottom:16px;max-width:640px}
 .vazio{background:var(--claro);border-radius:8px;padding:36px 20px;text-align:center}.vazio button{margin-top:16px}
 .ag{border:1px solid var(--linha);border-radius:8px;padding:16px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 .acoes{display:flex;gap:8px;flex-wrap:wrap}
-.nums{display:flex;flex-wrap:wrap;gap:8px 40px;margin-bottom:20px}.nums b{display:block;font:700 36px/1 "Barlow Condensed",sans-serif;color:var(--azul)}
+.nums{display:flex;flex-wrap:wrap;gap:8px 40px;margin-bottom:20px}.nums b{display:block;font:400 34px/1.1 Marcellus,Georgia,serif;color:var(--marrom)}
 .rol{overflow-x:auto}
 .tl{display:grid;grid-template-columns:50px repeat(var(--n),minmax(150px,1fr));gap:0 8px}
 .tl h3{padding-bottom:10px}
-.col{position:relative;height:var(--h);background:repeating-linear-gradient(#0000 0 107px,var(--linha) 107px 108px) #f7f9fd}
+.col{position:relative;height:var(--h);background:repeating-linear-gradient(#0000 0 107px,var(--linha) 107px 108px) #fdf9f5}
 .hr{position:relative;font-size:13px;color:var(--sub)}.hr span{position:absolute;right:4px;transform:translateY(-2px)}
-.ev{position:absolute;inset-inline:2px;min-height:0;padding:0 8px;font-size:13px;line-height:17px;text-align:left;overflow:hidden;border:1px solid #fff;border-radius:4px;background:var(--azul2);color:#fff;display:block;white-space:nowrap;text-overflow:ellipsis}
-.ev.concluido{background:#cbd8f4;color:var(--ink)}.ev.faltou{background:#f5cfcc;color:var(--ink)}
-.ev.bloqueio,.pausa{background:repeating-linear-gradient(-45deg,#dfe3ec 0 6px,#eceff5 6px 12px);color:var(--ink)}
+.ev{position:absolute;inset-inline:2px;min-height:0;padding:0 8px;font-size:13px;line-height:17px;text-align:left;overflow:hidden;border:1px solid #fff;border-radius:4px;background:var(--marrom2);color:#fff;display:block;white-space:nowrap;text-overflow:ellipsis}
+.ev.concluido{background:#ecdccb;color:var(--ink)}.ev.faltou{background:#f5cfcc;color:var(--ink)}
+.ev.bloqueio,.pausa{background:repeating-linear-gradient(-45deg,#e9e0d8 0 6px,#f4eee8 6px 12px);color:var(--ink)}
 .pausa{position:absolute;inset-inline:2px;font-size:13px;padding:4px 8px}
 .linha{align-items:center;flex-wrap:wrap}.linha>div:first-child{flex:1 1 220px}
 .duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px}
-dialog{border:0;border-radius:12px;padding:22px;width:min(480px,calc(100vw - 24px));max-height:90vh;color:var(--ink)}dialog::backdrop{background:#0b1330a8}
+dialog{border:0;border-radius:12px;padding:22px;width:min(480px,calc(100vw - 24px));max-height:90vh;color:var(--ink)}dialog::backdrop{background:#2a1810a8}
 dialog h2{margin-bottom:14px}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;z-index:9;max-width:90vw}#toast:empty{display:none}
-@media(max-width:560px){.topo .w{padding-right:96px}.poste{width:46px;right:20px}.passos li{font-size:13px}.abas button{flex:1;padding-inline:4px}.barra .sub{display:none}}
+@media(max-width:560px){.passos li{font-size:13px}.abas button{flex:1;padding-inline:4px}}
 </style>
 </head>
 <body>
@@ -91,7 +98,7 @@ dialog h2{margin-bottom:14px}
 // ---------- utilidades ----------
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const din=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const din=n=>'Bs. '+n.toLocaleString('pt-BR',{maximumFractionDigits:2});
 const p2=n=>String(n).padStart(2,'0');
 const hm=m=>p2(Math.floor(m/60))+':'+p2(m%60);
 const min=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
@@ -103,45 +110,79 @@ const hoje=()=>iso(new Date());
 const agora=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const ext=s=>data(s).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
 const soma=(l,k)=>l.reduce((t,x)=>t+x[k],0);
+const preco=l=>(l.some(i=>i.desde)?'a partir de ':'')+din(soma(l,'preco'));
 const nomes=l=>l.map(i=>i.nome).join(' + ');
 const novoId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const S=p=>`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const ICO={
- Cabelo:S('<circle cx="20" cy="46" r="7"/><circle cx="44" cy="46" r="7"/><path d="M24 40 42 12M40 40 22 12"/>'),
- Barba:S('<path d="M14 18v14c0 12 8 20 18 20s18-8 18-20V18c-4 8-8 11-18 11s-14-3-18-11Z" fill="currentColor"/><path d="M26 39h12" stroke="#fff"/>'),
- Tratamentos:S('<path d="M32 10c9 12 15 19 15 28a15 15 0 0 1-30 0c0-9 6-16 15-28Z"/><path d="M25 39a7 7 0 0 0 7 7"/>')};
-
+ 'Manos y pies':S('<path d="M20 34V19a3.5 3.5 0 0 1 7 0v11M27 30V14a3.5 3.5 0 0 1 7 0v16M34 30V17a3.5 3.5 0 0 1 7 0v15M41 32v-9a3.5 3.5 0 0 1 7 0v15c0 10-6 16-15 16-7 0-11-4-14-9l-6-10c-1-3 3-5 5-3l2 3"/>'),
+ 'Capilares':S('<path d="M20 10c-8 9 6 15 0 24s2 14-2 20M32 10c-8 9 6 15 0 24s2 14-2 20M44 10c-8 9 6 15 0 24s2 14-2 20"/>'),
+ 'Corporales':S('<ellipse cx="32" cy="48" rx="19" ry="7"/><ellipse cx="32" cy="35" rx="14" ry="6"/><ellipse cx="32" cy="24" rx="9" ry="5"/><path d="M32 13V9"/>'),
+ 'Faciales':S('<path d="M18 26c0-10 6-16 14-16s14 6 14 16c0 14-6 26-14 26S18 40 18 26Z"/><path d="M24 28h5M35 28h5M27 41c3 3 7 3 10 0"/>'),
+ 'Depilación':S('<path d="M32 10c9 12 15 19 15 28a15 15 0 0 1-30 0c0-9 6-16 15-28Z"/><path d="M25 39a7 7 0 0 0 7 7"/>'),
+ 'Otros':S('<path d="M10 30c6 10 14 14 22 14s16-4 22-14M16 38l-5 6M26 43l-3 7M38 43l3 7M48 38l5 6M14 20c10-8 26-8 36 0"/>')};
 // ---------- dados de exemplo ----------
-const CHAVE='prototipo-agenda-v1';
+const CHAVE='biabela-agenda-v1';
 function semente(){
- const s=(id,cat,nome,preco,d,desc,pros=['p1','p2','p3'])=>({id,cat,nome,preco,dur:d,desc,pros,ativo:true});
+ // [categoria, nome, preço, minutos, descrição, extra]  extra: D = preço "a partir de", P = duração provisória
+ const L=[
+  ['Manos y pies','Manicura Rusa Tradicional',30,45,'Técnica especializada para el cuidado y embellecimiento de tus uñas.'],
+  ['Manos y pies','Manicura Spa Tradicional',40,45,'Limpieza, exfoliación, masaje y esmaltado.'],
+  ['Manos y pies','Manicura en Gel',50,60,'Mayor duración y acabado perfecto.'],
+  ['Manos y pies','Pedicura Rusa Tradicional',30,60,'Metodología precisa para cuidar y oxigenar tus pies.'],
+  ['Manos y pies','Pedicura Spa Tradicional',50,60,'Relajación, cuidado y bienestar para tus pies.'],
+  ['Manos y pies','Pedicura en Gel',70,75,'Durabilidad y pies impecables por más tiempo.'],
+  ['Capilares','Tratamiento Capilar + Vitaminas',80,45,'','P'],
+  ['Capilares','Tratamiento Capilar con Vapor de Ozono + Vitaminas',120,60,'','P'],
+  ['Capilares','Tratamiento Capilar con Vapor de Ozono + Vitaminas + Planchado',150,90,'','P'],
+  ['Capilares','Corte + Lavado',40,45,'','P'],
+  ['Capilares','Corte + Lavado + Planchado',80,75,'','P'],
+  ['Capilares','Planchado Capilar',40,45,'','DP'],
+  ['Capilares','Botox Capilar',150,120,'','DP'],
+  ['Capilares','Alisado Progresivo Premium',200,180,'','DP'],
+  ['Capilares','Alisado Japonés Premium',200,240,'','DP'],
+  ['Corporales','Baño de luna',80,60,'','P'],
+  ['Corporales','Baño de luna con vapor de ozono + Bikini',100,75,'','P'],
+  ['Corporales','Chocolaterapia',120,60,'','P'],
+  ['Corporales','Masaje Relajante + Piedras Calientes',130,75,'','P'],
+  ['Corporales','Masaje Relajante + Ventosas',130,75,'','P'],
+  ['Faciales','Limpieza Facial profunda anti acné',200,75,'','P'],
+  ['Faciales','Limpieza Facial profunda',200,75,'','P'],
+  ['Faciales','Limpieza Facial antiege',150,60,'','P'],
+  ['Faciales','Limpieza Facial Profunda + Peeling Despigmentante',350,105,'','P'],
+  ['Faciales','Peeling Despigmentante',250,45,'','P'],
+  ['Depilación','Depilación con cera',30,30,'','P'],
+  ['Depilación','Cejas',30,15,'','P'],
+  ['Depilación','Bozo',20,10,'','P'],
+  ['Depilación','Frente',20,10,'','P'],
+  ['Depilación','Axila',30,15,'','P'],
+  ['Depilación','Rostro completo',60,30,'','P'],
+  ['Depilación','Cuello',30,15,'','P'],
+  ['Depilación','Espalda',50,30,'','P'],
+  ['Depilación','Brazo',50,30,'','P'],
+  ['Depilación','Media pierna',50,30,'','P'],
+  ['Depilación','Pierna completa',80,45,'','P'],
+  ['Otros','Laminado de cejas',30,45,'','P'],
+  ['Otros','Lifting de pestañas',50,60,'','P'],
+  ['Otros','Henna',50,30,'','P'],
+  ['Otros','Tinte de pestañas',30,30,'','P']];
  const b={
-  emp:{nome:'Barbearia Modelo',dias:[1,2,3,4,5,6],ini:540,fim:1140,ai:720,af:780,cancelH:2},
+  emp:{nome:'Bia Bela Belleza & Spa',dias:[1,2,3,4,5,6],ini:540,fim:1140,ai:720,af:780,cancelH:2},
   perfil:{nome:'',tel:''},
-  pros:[{id:'p1',nome:'Rafael',ativo:true},{id:'p2',nome:'Bruno',ativo:true},{id:'p3',nome:'Camila',ativo:true}],
-  servicos:[
-   s('s1','Cabelo','Corte adulto',45,40,'Tesoura ou máquina, com lavagem e finalização.'),
-   s('s2','Cabelo','Corte infantil',40,40,'Para crianças de até 10 anos.'),
-   s('s3','Cabelo','Luzes',120,120,'Mechas claras com tonalização inclusa.',['p3']),
-   s('s4','Cabelo','Acabamento',20,15,'Nuca e laterais, entre um corte e outro.'),
-   s('s5','Barba','Barba completa',40,30,'Toalha quente, navalha e hidratação.',['p1','p2']),
-   s('s6','Barba','Cavanhaque',25,20,'Desenho e alinhamento.',['p1','p2']),
-   s('s7','Barba','Sobrancelha',15,10,'Limpeza e alinhamento na pinça ou navalha.'),
-   s('s8','Tratamentos','Hidratação capilar',35,20,'Repõe a maciez dos fios.'),
-   s('s9','Tratamentos','Limpeza de pele',50,30,'Esfoliação e máscara facial.',['p3'])],
+  pros:[1,2,3].map(i=>({id:'p'+i,nome:'Profissional '+i,ativo:true})),
+  servicos:L.map(([cat,nome,preco,dur,desc,x=''],i)=>({id:'s'+(i+1),cat,nome,preco,dur,desc,pros:['p1','p2','p3'],ativo:true,desde:x.includes('D'),prov:x.includes('P')})),
   ags:[]};
- const base=[['p1',540,['s1'],'João Pedro'],['p1',600,['s1','s5'],'Marcos Lima'],['p1',840,['s5'],'André Souza'],['p1',930,['s1','s7'],'Tiago Alves'],
-  ['p2',570,['s2'],'Davi Rocha'],['p2',660,['s6','s7'],'Felipe Dias'],['p2',780,['s1'],'Lucas Melo'],['p2',1020,['s1','s5'],'Igor Castro'],
-  ['p3',540,['s3'],'Paula Reis'],['p3',810,['s9'],'Renato Cruz'],['p3',900,['s1','s8'],'Caio Nunes']];
- let d=hoje(),n=0;
+ const base=[['p1',540,['s1'],'Lucía Rojas'],['p1',600,['s6'],'Carla Méndez'],['p1',780,['s3'],'Paola Vargas'],['p1',930,['s2'],'Daniela Cruz'],
+  ['p2',540,['s11'],'Andrea Soto'],['p2',660,['s39'],'Mónica Peña'],['p2',780,['s13'],'Gabriela Ríos'],['p2',990,['s7'],'Sofía Molina'],
+  ['p3',570,['s19'],'Elena Castro'],['p3',795,['s22'],'Julia Navarro'],['p3',930,['s30','s35'],'Rosa Medina']]; let d=hoje(),n=0;
  for(let i=0;i<8&&n<4;i++,d=mais(d,1)){
   if(!b.emp.dias.includes(data(d).getDay()))continue;
   base.forEach(([pro,ini,ids,cliente],k)=>{
    if(n&&(k+n)%3===0)return;
-   const itens=ids.map(x=>{const v=b.servicos.find(y=>y.id===x);return{nome:v.nome,preco:v.preco,dur:v.dur}});
+   const itens=ids.map(x=>{const v=b.servicos.find(y=>y.id===x);return{nome:v.nome,preco:v.preco,dur:v.dur,desde:v.desde}});
    const fim=ini+soma(itens,'dur');
-   b.ags.push({id:`e${n}-${k}`,pro,dia:d,ini,fim,itens,cliente,tel:'(11) 95555-01'+p2(k+10),status:d===hoje()&&fim<=agora()?'concluido':'confirmado'});
+   b.ags.push({id:`e${n}-${k}`,pro,dia:d,ini,fim,itens,cliente,tel:'700005'+p2(k+10),status:d===hoje()&&fim<=agora()?'concluido':'confirmado'});
   });n++;
  }
  return b;
@@ -181,20 +222,21 @@ function horarios(dia){
 const proximos=()=>Array.from({length:21},(_,i)=>mais(hoje(),i));
 
 // ---------- telas do cliente ----------
-const barra=(txt,sub,bot)=>`<div class="barra"><div class="w"><div><strong>${txt}</strong><div class="sub peq">${sub}</div></div>${bot}</div></div>`;
+const selecionados=()=>`<section class="w sels" aria-label="Serviços selecionados"><h3>${r.sel.length===1?'1 serviço selecionado':r.sel.length+' serviços selecionados'}</h3><ul>${itens().map(s=>`<li><span>${esc(s.nome)}</span><span class="sub">${preco([s])} · ${dur(s.dur)}</span><button data-a="serv" data-v="${s.id}" aria-label="Remover ${esc(s.nome)}" title="Remover">×</button></li>`).join('')}</ul></section>`;
+const barra=(txt,sub,bot,lista='')=>`<div class="barra">${lista}<div class="w pe"><div><strong>${txt}</strong><div class="sub peq">${sub}</div></div>${bot}</div></div>`;
 const voltar=`<button class="link" data-a="voltar">Voltar</button>`;
 function passos(){return `<ol class="passos">${['Serviços','Profissional','Horário','Confirmar'].map((n,i)=>`<li class="${i<r.passo?'ok':''} ${i===r.passo-1?'at':''}"${i===r.passo-1?' aria-current="step"':''}>${n}</li>`).join('')}</ol>`}
-const totais=()=>[din(soma(itens(),'preco')),`${esc(nomes(itens()))}, ${dur(soma(itens(),'dur'))}`];
+const totais=()=>[preco(itens()),`${esc(nomes(itens()))}, ${dur(soma(itens(),'dur'))}`];
 
 function tServicos(){
  const l=db.servicos.filter(s=>s.ativo&&(cat==='Todos'||s.cat===cat)),n=r.sel.length;
  return `<div class="cab"><h2>O que você quer fazer?</h2><div class="cats">${['Todos',...Object.keys(ICO)].map(c=>`<button class="chip" data-a="cat" data-v="${c}" aria-pressed="${c===cat}">${c}</button>`).join('')}</div></div>
- <div class="grade">${l.map(s=>`<button class="item" data-a="serv" data-v="${s.id}" aria-pressed="${r.sel.includes(s.id)}">${ICO[s.cat]}<span><strong>${esc(s.nome)}</strong><b>${din(s.preco)}</b> <span class="sub">· ${dur(s.dur)}</span><span class="sub peq" style="display:block">${esc(s.desc)}</span></span><span class="marca">${r.sel.includes(s.id)?'✓':''}</span></button>`).join('')}</div>`
- +(n?barra(totais()[0],totais()[1],`<button class="pri" data-a="ir" data-v="2">Continuar</button>`):'');
+ <div class="grade">${l.map(s=>`<button class="item" data-a="serv" data-v="${s.id}" aria-pressed="${r.sel.includes(s.id)}">${ICO[s.cat]}<span><strong>${esc(s.nome)}</strong><b>${preco([s])}</b> <span class="sub">· ${dur(s.dur)}</span><span class="sub peq" style="display:block">${esc(s.desc)}</span></span><span class="marca">${r.sel.includes(s.id)?'✓':''}</span></button>`).join('')}</div>`
+ +(n?barra(totais()[0],`Tempo total: ${dur(soma(itens(),'dur'))}`,`<button class="pri" data-a="ir" data-v="2">Continuar</button>`,selecionados()):'');
 }
 function tPro(){
  const l=aptos();
- return voltar+`<div class="cab"><h2>Com quem?</h2></div>`+(l.length?`<div class="grade">${[...(l.length>1?[{id:'qualquer',nome:'Sem preferência'}]:[]),...l].map(p=>`<button class="item" data-a="pro" data-v="${p.id}" aria-pressed="${r.pro===p.id}"><span class="av">${p.id==='qualquer'?'?':esc(p.nome.slice(0,2))}</span><span><strong>${esc(p.nome)}</strong><span class="sub">${p.id==='qualquer'?'Mostra mais horários':'Faz todos os serviços escolhidos'}</span></span><span></span></button>`).join('')}</div>`
+ return voltar+`<div class="cab"><h2>Com quem?</h2></div>`+(l.length?`<div class="grade">${[...(l.length>1?[{id:'qualquer',nome:'Sem preferência'}]:[]),...l].map(p=>`<button class="item" data-a="pro" data-v="${p.id}" aria-pressed="${r.pro===p.id}"><span class="av">${p.id==='qualquer'?'?':esc(p.nome.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase())}</span><span><strong>${esc(p.nome)}</strong><span class="sub">${p.id==='qualquer'?'Mostra mais horários':'Faz todos os serviços escolhidos'}</span></span><span></span></button>`).join('')}</div>`
  :`<div class="vazio"><h3>Nenhum profissional faz essa combinação</h3><p>Volte e agende os serviços separadamente.</p></div>`);
 }
 function tHora(){
@@ -208,8 +250,8 @@ function tHora(){
 function tConfirma(){
  const a=r.remarca&&db.ags.find(x=>x.id===r.remarca),pf=a?{nome:a.cliente,tel:a.tel}:r.balcao?{nome:'',tel:''}:db.perfil;
  return voltar+`<div class="cab"><h2>Confira e confirme</h2></div>${r.erro?`<div class="aviso" role="alert">${esc(r.erro)}</div>`:''}
- <div class="resumo"><dl><div><dt>Serviços</dt><dd>${esc(nomes(itens()))}</dd></div><div><dt>Profissional</dt><dd>${r.pro==='qualquer'?'Sem preferência':esc(pro(r.pro).nome)}</dd></div><div><dt>Data</dt><dd>${ext(r.dia)}</dd></div><div><dt>Horário</dt><dd>${hm(r.ini)} às ${hm(r.ini+soma(itens(),'dur'))}</dd></div><div><dt>Total, pago no local</dt><dd>${din(soma(itens(),'preco'))}</dd></div></dl></div>
- <form class="form" data-f="confirmar"><label>Nome<input id="fn" name="nome" required autocomplete="name" value="${esc(pf.nome)}"></label><label>WhatsApp com DDD<input id="ft" name="tel" required type="tel" autocomplete="tel" placeholder="(11) 95555-0100" value="${esc(pf.tel)}"></label>
+ <div class="resumo"><dl><div><dt>Serviços</dt><dd>${esc(nomes(itens()))}</dd></div><div><dt>Profissional</dt><dd>${r.pro==='qualquer'?'Sem preferência':esc(pro(r.pro).nome)}</dd></div><div><dt>Data</dt><dd>${ext(r.dia)}</dd></div><div><dt>Horário</dt><dd>${hm(r.ini)} às ${hm(r.ini+soma(itens(),'dur'))}</dd></div><div><dt>Total, pago no local</dt><dd>${preco(itens())}</dd></div></dl></div>
+ <form class="form" data-f="confirmar"><label>Nome<input id="fn" name="nome" required autocomplete="name" value="${esc(pf.nome)}"></label><label>WhatsApp<input id="ft" name="tel" required type="tel" autocomplete="tel" placeholder="70000000" value="${esc(pf.tel)}"></label>
  <button class="pri">${r.remarca?'Confirmar novo horário':'Confirmar agendamento'}</button></form>`;
 }
 function tFeito(){
@@ -231,11 +273,11 @@ const ST={confirmado:'Confirmado',concluido:'Concluído',cancelado:'Cancelado',f
 function tMeus(){
  const l=db.ags.filter(a=>a.meu).sort((a,b)=>(a.dia+hm(a.ini)).localeCompare(b.dia+hm(b.ini)));
  const at=l.filter(a=>a.status==='confirmado'&&futuro(a)),ant=l.filter(a=>!at.includes(a)).reverse();
- const c=(a,x)=>`<div class="ag"><div><h3>${ext(a.dia)}, ${hm(a.ini)}</h3><p>${esc(nomes(a.itens))} com ${esc(pro(a.pro).nome)}</p><p class="sub">${din(soma(a.itens,'preco'))} · ${ST[a.status]}</p></div>${x?podeMudar(a)?`<div class="acoes"><button data-a="remarcar" data-v="${a.id}">Remarcar</button><button class="perigo" data-a="cancelar" data-v="${a.id}">Cancelar</button></div>`:`<p class="sub peq">Faltam menos de ${db.emp.cancelH}h. Fale com a empresa para mudar.</p>`:''}</div>`;
+ const c=(a,x)=>`<div class="ag"><div><h3>${ext(a.dia)}, ${hm(a.ini)}</h3><p>${esc(nomes(a.itens))} com ${esc(pro(a.pro).nome)}</p><p class="sub">${preco(a.itens)} · ${ST[a.status]}</p></div>${x?podeMudar(a)?`<div class="acoes"><button data-a="remarcar" data-v="${a.id}">Remarcar</button><button class="perigo" data-a="cancelar" data-v="${a.id}">Cancelar</button></div>`:`<p class="sub peq">Faltam menos de ${db.emp.cancelH}h. Fale com a empresa para mudar.</p>`:''}</div>`;
  if(!l.length)return `<div class="vazio"><h2>Nenhum agendamento ainda</h2><p>Quando você reservar um horário, ele aparece aqui.</p><button class="pri" data-a="novo">Agendar agora</button></div>`;
  return `<div class="cab"><h2>Próximos</h2></div>${at.map(a=>c(a,1)).join('')||'<p class="sub">Nenhum horário marcado.</p>'}${ant.length?`<div class="cab" style="margin-top:32px"><h2>Histórico</h2></div>${ant.map(a=>c(a)).join('')}`:''}`;
 }
-const tPerfil=()=>`<div class="cab"><h2>Seus dados</h2></div><form class="form" data-f="perfil"><label>Nome<input id="pn" name="nome" required value="${esc(db.perfil.nome)}"></label><label>WhatsApp com DDD<input id="pt" name="tel" type="tel" required value="${esc(db.perfil.tel)}"></label><button class="pri">Salvar</button><p class="sub peq">Usados para preencher o próximo agendamento. Ficam só neste navegador.</p></form>`;
+const tPerfil=()=>`<div class="cab"><h2>Seus dados</h2></div><form class="form" data-f="perfil"><label>Nome<input id="pn" name="nome" required value="${esc(db.perfil.nome)}"></label><label>WhatsApp<input id="pt" name="tel" type="tel" required value="${esc(db.perfil.tel)}"></label><button class="pri">Salvar</button><p class="sub peq">Usados para preencher o próximo agendamento. Ficam só neste navegador.</p></form>`;
 
 // ---------- telas da empresa ----------
 const PX=1.8;
@@ -249,7 +291,7 @@ function tAgenda(){
  <div class="nums"><div><b>${at.length}</b>agendamentos</div><div><b>${din(soma(val.flatMap(a=>a.itens),'preco'))}</b>previstos no dia</div><div><b>${at.filter(a=>a.status==='concluido').length}</b>concluídos</div></div>
  ${!aberto(diaE)&&!l.length?`<div class="vazio"><h3>Fechado neste dia</h3><p>Os dias de funcionamento ficam em Ajustes.</p></div>`:`<div class="rol"><div class="tl" style="--n:${ps.length};--h:${(fim-ini)*PX}px"><span></span>${ps.map(p=>`<h3>${esc(p.nome)}</h3>`).join('')}<div class="hr">${hs.map(h=>`<span style="top:${(h-ini)*PX}px">${hm(h)}</span>`).join('')}</div>${ps.map(p=>`<div class="col">${e.af>e.ai?`<div class="pausa" style="${pos(e.ai,e.af)}">Almoço</div>`:''}${l.filter(a=>a.pro===p.id).map(a=>`<button class="ev ${a.status}" data-a="ver" data-v="${a.id}" style="${pos(a.ini,a.fim)}">${hm(a.ini)} ${esc(a.status==='bloqueio'?a.motivo||'Bloqueado':a.cliente)}${a.fim-a.ini>=20?'<br>'+esc(nomes(a.itens)):''}</button>`).join('')}</div>`).join('')}</div></div>`}`;
 }
-const tServE=()=>`<div class="cab"><h2>Serviços</h2><button class="pri" data-a="editServ" data-v="">Novo serviço</button></div>${db.servicos.map(s=>`<div class="linha"><div><strong>${esc(s.nome)}</strong><div class="sub peq">${s.cat} · ${dur(s.dur)} · ${esc(s.pros.map(i=>pro(i).nome).join(', '))}</div></div><b>${din(s.preco)}</b><label class="ck"><input type="checkbox" id="at-${s.id}" data-c="ativo" data-v="${s.id}" ${s.ativo?'checked':''}>Visível</label><button data-a="editServ" data-v="${s.id}" aria-label="Editar ${esc(s.nome)}">Editar</button></div>`).join('')}`;
+const tServE=()=>`<div class="cab"><h2>Serviços</h2><button class="pri" data-a="editServ" data-v="">Novo serviço</button></div>${db.servicos.map(s=>`<div class="linha"><div><strong>${esc(s.nome)}</strong><div class="sub peq">${esc(s.cat)} · ${dur(s.dur)}${s.prov?' <span class="prov">(provisória)</span>':''} · ${esc(s.pros.map(i=>pro(i).nome).join(', '))}</div></div><b>${preco([s])}</b><label class="ck"><input type="checkbox" id="at-${s.id}" data-c="ativo" data-v="${s.id}" ${s.ativo?'checked':''}>Visível</label><button data-a="editServ" data-v="${s.id}" aria-label="Editar ${esc(s.nome)}">Editar</button></div>`).join('')}`;
 function tAjustes(){
  const e=db.emp;
  return `<div class="duas"><section><div class="cab"><h2>Funcionamento</h2></div><form class="form" data-f="ajustes"><label>Nome da empresa<input id="an" name="nome" required value="${esc(e.nome)}"></label>
@@ -267,29 +309,30 @@ function abrir(h){dlg.innerHTML=h;dlg.showModal()}
 const fechar=`<button type="button" data-a="fechar">Fechar</button>`;
 function verAg(id){
  const a=db.ags.find(x=>x.id===id),bl=a.status==='bloqueio';
- abrir(`<h2 id="dt">${esc(bl?a.motivo||'Horário bloqueado':a.cliente)}</h2><p>${ext(a.dia)}, ${hm(a.ini)} às ${hm(a.fim)}, ${esc(pro(a.pro).nome)}</p>${bl?'':`<p>${esc(nomes(a.itens))}, ${din(soma(a.itens,'preco'))}</p><p>${esc(a.tel)}</p><p class="sub">${ST[a.status]}</p>`}
+ abrir(`<h2 id="dt">${esc(bl?a.motivo||'Horário bloqueado':a.cliente)}</h2><p>${ext(a.dia)}, ${hm(a.ini)} às ${hm(a.fim)}, ${esc(pro(a.pro).nome)}</p>${bl?'':`<p>${esc(nomes(a.itens))}, ${preco(a.itens)}</p><p>${esc(a.tel)}</p><p class="sub">${ST[a.status]}</p>`}
  <div class="acoes" style="margin-top:20px">${bl?`<button class="perigo" data-a="st" data-v="${id}|cancelado">Remover bloqueio</button>`:a.status==='confirmado'?`<button class="pri" data-a="st" data-v="${id}|concluido">Concluir</button><button data-a="st" data-v="${id}|faltou">Não compareceu</button><button class="perigo" data-a="st" data-v="${id}|cancelado">Cancelar</button>`:`<button data-a="st" data-v="${id}|confirmado">Voltar para confirmado</button>`}${fechar}</div>`);
 }
 function dBloq(){
  abrir(`<h2 id="dt">Bloquear horário</h2><form class="form" data-f="bloqueio"><p id="be" class="perigo" role="alert"></p><label>Profissional<select id="bp" name="pro">${db.pros.filter(p=>p.ativo).map(p=>`<option value="${p.id}">${esc(p.nome)}</option>`).join('')}</select></label><label>Dia<input id="bd" type="date" name="dia" required value="${diaE}"></label><div class="duo"><label>Início<input id="bi" type="time" name="ini" required value="17:00"></label><label>Fim<input id="bf" type="time" name="fim" required value="18:00"></label></div><label>Motivo<input id="bm" name="motivo" placeholder="Consulta, folga, curso"></label><div class="acoes"><button class="pri">Bloquear</button>${fechar}</div></form>`);
 }
 function dServ(id){
- const s=db.servicos.find(x=>x.id===id)||{nome:'',cat:'Cabelo',preco:'',dur:30,desc:'',pros:db.pros.map(p=>p.id)};
- abrir(`<h2 id="dt">${id?'Editar serviço':'Novo serviço'}</h2><form class="form" data-f="servico" data-v="${id}"><p id="se" class="perigo" role="alert"></p><label>Nome<input id="sn" name="nome" required value="${esc(s.nome)}"></label><label>Categoria<select id="sc" name="cat">${Object.keys(ICO).map(c=>`<option ${c===s.cat?'selected':''}>${c}</option>`).join('')}</select></label><div class="duo"><label>Preço (R$)<input id="sp" type="number" name="preco" min="0" step="0.01" required value="${s.preco}"></label><label>Duração (min)<input id="sd" type="number" name="dur" min="5" max="480" step="5" required value="${s.dur}"></label></div><label>Descrição<textarea id="sx" name="desc" rows="2">${esc(s.desc)}</textarea></label><div><strong>Quem faz</strong>${db.pros.map(p=>`<label class="ck"><input type="checkbox" id="sq-${p.id}" name="pros" value="${p.id}" ${s.pros.includes(p.id)?'checked':''}>${esc(p.nome)}</label>`).join('')}</div><div class="acoes"><button class="pri">Salvar</button>${fechar}</div></form>`);
+ const s=db.servicos.find(x=>x.id===id)||{nome:'',cat:'Manos y pies',preco:'',dur:30,desc:'',pros:db.pros.map(p=>p.id)};
+ abrir(`<h2 id="dt">${id?'Editar serviço':'Novo serviço'}</h2><form class="form" data-f="servico" data-v="${id}"><p id="se" class="perigo" role="alert"></p><label>Nome<input id="sn" name="nome" required value="${esc(s.nome)}"></label><label>Categoria<select id="sc" name="cat">${Object.keys(ICO).map(c=>`<option ${c===s.cat?'selected':''}>${c}</option>`).join('')}</select></label><div class="duo"><label>Preço (Bs.)<input id="sp" type="number" name="preco" min="0" step="0.01" required value="${s.preco}"></label><label>Duração (min)<input id="sd" type="number" name="dur" min="5" max="480" step="5" required value="${s.dur}"></label></div><label class="ck"><input type="checkbox" id="sf" name="desde" ${s.desde?'checked':''}>Preço "a partir de"</label><label>Descrição<textarea id="sx" name="desc" rows="2">${esc(s.desc)}</textarea></label><div><strong>Quem faz</strong>${db.pros.map(p=>`<label class="ck"><input type="checkbox" id="sq-${p.id}" name="pros" value="${p.id}" ${s.pros.includes(p.id)?'checked':''}>${esc(p.nome)}</label>`).join('')}</div><div class="acoes"><button class="pri">Salvar</button>${fechar}</div></form>`);
 }
 
 // ---------- desenho ----------
 let tt;function toast(t){$('#toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',3500)}
 function render(topo){
- const f=document.activeElement,fk=f&&f.dataset&&f.dataset.a?`[data-a="${f.dataset.a}"][data-v="${f.dataset.v}"]`:f&&f.id?'#'+f.id:'',sl=$('.dias')?.scrollLeft||0;
+ const f=document.activeElement,fk=f&&f.dataset&&f.dataset.a?`[data-a="${f.dataset.a}"][data-v="${f.dataset.v}"]`:f&&f.id?'#'+f.id:'',sl=$('.dias')?.scrollLeft||0,ul=$('.sels ul'),us=ul?.scrollTop||0,un=ul?.children.length||0;
  const cl=modo==='cliente',e=db.emp;
  const ab=cl?[['agendar','Agendar'],['meus','Meus horários'],['perfil','Meus dados']]:[['agenda','Agenda'],['servicos','Serviços'],['ajustes','Ajustes']];
  const cur=cl?aba:abaE;
  const corpo=cl?(aba==='agendar'?(r.feito?tFeito():(r.balcao?'<p class="aviso">Agendamento feito pela empresa em nome do cliente.</p>':'')+passos()+[tServicos,tPro,tHora,tConfirma][r.passo-1]()):aba==='meus'?tMeus():tPerfil()):({agenda:tAgenda,servicos:tServE,ajustes:tAjustes})[abaE]();
- $('#app').innerHTML=`<div class="demo"><div class="w"><span>Protótipo com dados fictícios</span><div class="modo"><button data-a="modo" data-v="cliente" aria-pressed="${cl}">Visão do cliente</button><button data-a="modo" data-v="empresa" aria-pressed="${!cl}">Visão da empresa</button></div></div></div>
- ${cl?`<header class="topo"><div class="w"><h1>${esc(e.nome)}</h1><p>${e.dias.map(i=>DS[i]).join(', ')}<br>${hm(e.ini)} às ${hm(e.fim)}</p></div><div class="poste"></div></header>`:''}
+ $('#app').innerHTML=`<div class="demo"><div class="w"><span>Ambiente de teste, não é o site oficial</span><div class="modo"><button data-a="modo" data-v="cliente" aria-pressed="${cl}">Visão do cliente</button><button data-a="modo" data-v="empresa" aria-pressed="${!cl}">Visão da empresa</button></div></div></div>
+ ${cl?`<header class="topo"><h1 class="oculto">${esc(e.nome)}</h1><img src="imagens/biabela/site/capa.jpg" alt="Bia Bela Belleza & Spa"><p>${e.dias.map(i=>DS[i]).join(', ')}, das ${hm(e.ini)} às ${hm(e.fim)}</p></header>`:`<div class="emp"><div class="w"><img src="imagens/biabela/site/logo.png" alt="${esc(e.nome)}"></div></div>`}
  <nav class="abas"><div class="w">${ab.map(([k,n])=>`<button data-a="${cl?'aba':'abaE'}" data-v="${k}" ${k===cur?'aria-current="page"':''}>${n}</button>`).join('')}</div></nav><main class="w">${corpo}</main>`;
  if($('.dias'))$('.dias').scrollLeft=sl;
+ const nl=$('.sels ul');if(nl)nl.scrollTop=nl.children.length>un?nl.scrollHeight:us;
  if(topo)scrollTo(0,0);else if(fk)$(fk)?.focus({preventScroll:true});
 }
 function irPasso(n){
@@ -321,7 +364,7 @@ const A={
  resetar(){abrir(`<h2 id="dt">Restaurar o exemplo?</h2><p>Os agendamentos e mudanças feitos no teste serão apagados.</p><div class="acoes" style="margin-top:20px"><button class="pri" data-a="resetOk">Apagar e restaurar</button><button data-a="fechar">Manter</button></div>`)},
  resetOk(){db=semente();salvar();r=vazio();diaE=hoje();dlg.close();render(1);toast('Exemplo restaurado.')}
 };
-const telOk=i=>{const n=i.value.replace(/\D/g,'').length;i.setCustomValidity(n===10||n===11?'':'Informe DDD e número, com 10 ou 11 dígitos.');return i.reportValidity()};
+const telOk=i=>{const n=i.value.replace(/\D/g,'').length;i.setCustomValidity(n>=8&&n<=13?'':'Informe o número com 8 dígitos ou com o código do país.');return i.reportValidity()};
 const F={
  confirmar(f){
   if(!telOk(f.tel))return;
@@ -334,7 +377,7 @@ const F={
   if(!r.balcao&&!r.remarca)db.perfil={nome,tel};
   const novo={pro:p.id,dia:r.dia,ini:r.ini,fim,cliente:nome,tel};
   if(r.remarca){Object.assign(db.ags.find(a=>a.id===r.remarca),novo);r.feito=r.remarca}
-  else{const id=novoId();db.ags.push({id,...novo,itens:its.map(s=>({nome:s.nome,preco:s.preco,dur:s.dur})),status:'confirmado',meu:!r.balcao});r.feito=id}
+  else{const id=novoId();db.ags.push({id,...novo,itens:its.map(s=>({nome:s.nome,preco:s.preco,dur:s.dur,desde:!!s.desde})),status:'confirmado',meu:!r.balcao});r.feito=id}
   if(r.balcao)diaE=r.dia;
   salvar();render(1);
  },
@@ -349,7 +392,7 @@ const F={
  servico(f){
   const d=new FormData(f),pros=d.getAll('pros'),id=f.dataset.v;
   if(!pros.length)return $('#se').textContent='Marque ao menos um profissional.';
-  const n={nome:d.get('nome').trim(),cat:d.get('cat'),preco:+d.get('preco'),dur:+d.get('dur'),desc:d.get('desc').trim(),pros};
+  const n={nome:d.get('nome').trim(),cat:d.get('cat'),preco:+d.get('preco'),dur:+d.get('dur'),desc:d.get('desc').trim(),pros,desde:d.has('desde'),prov:false};
   if(id)Object.assign(db.servicos.find(s=>s.id===id),n);else db.servicos.push({id:novoId(),ativo:true,...n});
   r=vazio();salvar();dlg.close();render();toast('Serviço salvo.');
  },
