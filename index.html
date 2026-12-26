@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="es-BO">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bia Bela agendamento (teste)</title>
+<title>Bia Bela reservas (prueba)</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="imagens/biabela/site/icone.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@400;500;600;700&display=swap">
@@ -98,7 +98,7 @@ dialog h2{margin-bottom:14px}
 // ---------- utilidades ----------
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const din=n=>'Bs. '+n.toLocaleString('pt-BR',{maximumFractionDigits:2});
+const din=n=>'Bs. '+n.toLocaleString('es-BO',{maximumFractionDigits:2});
 const p2=n=>String(n).padStart(2,'0');
 const hm=m=>p2(Math.floor(m/60))+':'+p2(m%60);
 const min=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
@@ -108,12 +108,12 @@ const data=s=>{const [a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
 const mais=(s,n)=>{const d=data(s);d.setDate(d.getDate()+n);return iso(d)};
 const hoje=()=>iso(new Date());
 const agora=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
-const ext=s=>data(s).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+const ext=s=>data(s).toLocaleDateString('es-BO',{weekday:'long',day:'numeric',month:'long'});
 const soma=(l,k)=>l.reduce((t,x)=>t+x[k],0);
-const preco=l=>(l.some(i=>i.desde)?'a partir de ':'')+din(soma(l,'preco'));
+const preco=l=>(l.some(i=>i.desde)?'desde ':'')+din(soma(l,'preco'));
 const nomes=l=>l.map(i=>i.nome).join(' + ');
 const novoId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const DS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const DS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
 const S=p=>`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const ICO={
  'Manos y pies':S('<path d="M20 34V19a3.5 3.5 0 0 1 7 0v11M27 30V14a3.5 3.5 0 0 1 7 0v16M34 30V17a3.5 3.5 0 0 1 7 0v15M41 32v-9a3.5 3.5 0 0 1 7 0v15c0 10-6 16-15 16-7 0-11-4-14-9l-6-10c-1-3 3-5 5-3l2 3"/>'),
@@ -170,7 +170,7 @@ function semente(){
  const b={
   emp:{nome:'Bia Bela Belleza & Spa',dias:[1,2,3,4,5,6],ini:540,fim:1140,ai:720,af:780,cancelH:2},
   perfil:{nome:'',tel:''},
-  pros:[1,2,3].map(i=>({id:'p'+i,nome:'Profissional '+i,ativo:true})),
+  pros:[1,2,3].map(i=>({id:'p'+i,nome:'Profesional '+i,ativo:true})),
   servicos:L.map(([cat,nome,preco,dur,desc,x=''],i)=>({id:'s'+(i+1),cat,nome,preco,dur,desc,pros:['p1','p2','p3'],ativo:true,desde:x.includes('D'),prov:x.includes('P')})),
   ags:[]};
  const base=[['p1',540,['s1'],'Lucía Rojas'],['p1',600,['s6'],'Carla Méndez'],['p1',780,['s3'],'Paola Vargas'],['p1',930,['s2'],'Daniela Cruz'],
@@ -189,7 +189,7 @@ function semente(){
 }
 let db;
 const salvar=()=>{try{localStorage.setItem(CHAVE,JSON.stringify(db))}catch(e){}};
-function carregar(){try{const t=JSON.parse(localStorage.getItem(CHAVE));if(t)db=t}catch(e){}if(!db){db=semente();salvar()}}
+function carregar(){try{const t=JSON.parse(localStorage.getItem(CHAVE));if(t){t.pros.forEach(p=>p.nome=p.nome.replace(/^Profissional (\d+)$/,'Profesional $1'));db=t}}catch(e){}if(!db){db=semente();salvar()}}
 carregar();
 
 // ---------- estado da tela ----------
@@ -222,62 +222,62 @@ function horarios(dia){
 const proximos=()=>Array.from({length:21},(_,i)=>mais(hoje(),i));
 
 // ---------- telas do cliente ----------
-const selecionados=()=>`<section class="w sels" aria-label="Serviços selecionados"><h3>${r.sel.length===1?'1 serviço selecionado':r.sel.length+' serviços selecionados'}</h3><ul>${itens().map(s=>`<li><span>${esc(s.nome)}</span><span class="sub">${preco([s])} · ${dur(s.dur)}</span><button data-a="serv" data-v="${s.id}" aria-label="Remover ${esc(s.nome)}" title="Remover">×</button></li>`).join('')}</ul></section>`;
+const selecionados=()=>`<section class="w sels" aria-label="Servicios seleccionados"><h3>${r.sel.length===1?'1 servicio seleccionado':r.sel.length+' servicios seleccionados'}</h3><ul>${itens().map(s=>`<li><span>${esc(s.nome)}</span><span class="sub">${preco([s])} · ${dur(s.dur)}</span><button data-a="serv" data-v="${s.id}" aria-label="Quitar ${esc(s.nome)}" title="Quitar">×</button></li>`).join('')}</ul></section>`;
 const barra=(txt,sub,bot,lista='')=>`<div class="barra">${lista}<div class="w pe"><div><strong>${txt}</strong><div class="sub peq">${sub}</div></div>${bot}</div></div>`;
-const voltar=`<button class="link" data-a="voltar">Voltar</button>`;
-function passos(){return `<ol class="passos">${['Serviços','Profissional','Horário','Confirmar'].map((n,i)=>`<li class="${i<r.passo?'ok':''} ${i===r.passo-1?'at':''}"${i===r.passo-1?' aria-current="step"':''}>${n}</li>`).join('')}</ol>`}
+const voltar=`<button class="link" data-a="voltar">Volver</button>`;
+function passos(){return `<ol class="passos">${['Servicios','Profesional','Horario','Confirmar'].map((n,i)=>`<li class="${i<r.passo?'ok':''} ${i===r.passo-1?'at':''}"${i===r.passo-1?' aria-current="step"':''}>${n}</li>`).join('')}</ol>`}
 const totais=()=>[preco(itens()),`${esc(nomes(itens()))}, ${dur(soma(itens(),'dur'))}`];
 
 function tServicos(){
  const l=db.servicos.filter(s=>s.ativo&&(cat==='Todos'||s.cat===cat)),n=r.sel.length;
- return `<div class="cab"><h2>O que você quer fazer?</h2><div class="cats">${['Todos',...Object.keys(ICO)].map(c=>`<button class="chip" data-a="cat" data-v="${c}" aria-pressed="${c===cat}">${c}</button>`).join('')}</div></div>
+ return `<div class="cab"><h2>¿Qué te quieres hacer?</h2><div class="cats">${['Todos',...Object.keys(ICO)].map(c=>`<button class="chip" data-a="cat" data-v="${c}" aria-pressed="${c===cat}">${c}</button>`).join('')}</div></div>
  <div class="grade">${l.map(s=>`<button class="item" data-a="serv" data-v="${s.id}" aria-pressed="${r.sel.includes(s.id)}">${ICO[s.cat]}<span><strong>${esc(s.nome)}</strong><b>${preco([s])}</b> <span class="sub">· ${dur(s.dur)}</span><span class="sub peq" style="display:block">${esc(s.desc)}</span></span><span class="marca">${r.sel.includes(s.id)?'✓':''}</span></button>`).join('')}</div>`
- +(n?barra(totais()[0],`Tempo total: ${dur(soma(itens(),'dur'))}`,`<button class="pri" data-a="ir" data-v="2">Continuar</button>`,selecionados()):'');
+ +(n?barra(totais()[0],`Tiempo total:${dur(soma(itens(),'dur'))}`,`<button class="pri" data-a="ir" data-v="2">Continuar</button>`,selecionados()):'');
 }
 function tPro(){
  const l=aptos();
- return voltar+`<div class="cab"><h2>Com quem?</h2></div>`+(l.length?`<div class="grade">${[...(l.length>1?[{id:'qualquer',nome:'Sem preferência'}]:[]),...l].map(p=>`<button class="item" data-a="pro" data-v="${p.id}" aria-pressed="${r.pro===p.id}"><span class="av">${p.id==='qualquer'?'?':esc(p.nome.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase())}</span><span><strong>${esc(p.nome)}</strong><span class="sub">${p.id==='qualquer'?'Mostra mais horários':'Faz todos os serviços escolhidos'}</span></span><span></span></button>`).join('')}</div>`
- :`<div class="vazio"><h3>Nenhum profissional faz essa combinação</h3><p>Volte e agende os serviços separadamente.</p></div>`);
+ return voltar+`<div class="cab"><h2>¿Con quién?</h2></div>`+(l.length?`<div class="grade">${[...(l.length>1?[{id:'qualquer',nome:'Sin preferencia'}]:[]),...l].map(p=>`<button class="item" data-a="pro" data-v="${p.id}" aria-pressed="${r.pro===p.id}"><span class="av">${p.id==='qualquer'?'?':esc(p.nome.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase())}</span><span><strong>${esc(p.nome)}</strong><span class="sub">${p.id==='qualquer'?'Muestra más horarios':'Realiza todos los servicios elegidos'}</span></span><span></span></button>`).join('')}</div>`
+ :`<div class="vazio"><h3>Ningún profesional realiza esta combinación</h3><p>Vuelve y reserva los servicios por separado.</p></div>`);
 }
 function tHora(){
  const ds=proximos(),h=r.dia?horarios(r.dia):[];
  const g=(t,l)=>l.length?`<h3>${t}</h3><div class="horas">${l.map(x=>`<button data-a="hora" data-v="${x}" aria-pressed="${r.ini===x}">${hm(x)}</button>`).join('')}</div>`:'';
- return voltar+`<div class="cab"><h2>${r.remarca?'Escolha o novo horário':'Quando?'}</h2></div>
- <div class="dias">${ds.map(d=>{const n=horarios(d).length;return `<button data-a="dia" data-v="${d}" aria-pressed="${r.dia===d}" ${n?'':'disabled'} aria-label="${ext(d)}"><small>${d===hoje()?'Hoje':DS[data(d).getDay()]}</small><b>${data(d).getDate()}</b><small>${n?data(d).toLocaleDateString('pt-BR',{month:'short'}).replace('.',''):aberto(d)?'Sem vaga':'Fechado'}</small></button>`}).join('')}</div>
- ${r.dia?`<p class="sub" style="margin-bottom:14px">${ext(r.dia)}, atendimento de ${dur(soma(itens(),'dur'))}</p>`+g('Manhã',h.filter(x=>x<720))+g('Tarde',h.filter(x=>x>=720&&x<1080))+g('Noite',h.filter(x=>x>=1080)):`<div class="vazio">Não há horário livre nos próximos dias.</div>`}`
+ return voltar+`<div class="cab"><h2>${r.remarca?'Elige el nuevo horario':'¿Cuándo?'}</h2></div>
+ <div class="dias">${ds.map(d=>{const n=horarios(d).length;return `<button data-a="dia" data-v="${d}" aria-pressed="${r.dia===d}" ${n?'':'disabled'} aria-label="${ext(d)}"><small>${d===hoje()?'Hoy':DS[data(d).getDay()]}</small><b>${data(d).getDate()}</b><small>${n?data(d).toLocaleDateString('es-BO',{month:'short'}).replace('.',''):aberto(d)?'Sin cupo':'Cerrado'}</small></button>`}).join('')}</div>
+ ${r.dia?`<p class="sub" style="margin-bottom:14px">${ext(r.dia)}, atención de ${dur(soma(itens(),'dur'))}</p>`+g('Mañana',h.filter(x=>x<720))+g('Tarde',h.filter(x=>x>=720&&x<1080))+g('Noche',h.filter(x=>x>=1080)):`<div class="vazio">No hay horarios libres en los próximos días.</div>`}`
  +(r.ini!=null?barra(hm(r.ini),ext(r.dia),`<button class="pri" data-a="ir" data-v="4">Continuar</button>`):'');
 }
 function tConfirma(){
  const a=r.remarca&&db.ags.find(x=>x.id===r.remarca),pf=a?{nome:a.cliente,tel:a.tel}:r.balcao?{nome:'',tel:''}:db.perfil;
- return voltar+`<div class="cab"><h2>Confira e confirme</h2></div>${r.erro?`<div class="aviso" role="alert">${esc(r.erro)}</div>`:''}
- <div class="resumo"><dl><div><dt>Serviços</dt><dd>${esc(nomes(itens()))}</dd></div><div><dt>Profissional</dt><dd>${r.pro==='qualquer'?'Sem preferência':esc(pro(r.pro).nome)}</dd></div><div><dt>Data</dt><dd>${ext(r.dia)}</dd></div><div><dt>Horário</dt><dd>${hm(r.ini)} às ${hm(r.ini+soma(itens(),'dur'))}</dd></div><div><dt>Total, pago no local</dt><dd>${preco(itens())}</dd></div></dl></div>
- <form class="form" data-f="confirmar"><label>Nome<input id="fn" name="nome" required autocomplete="name" value="${esc(pf.nome)}"></label><label>WhatsApp<input id="ft" name="tel" required type="tel" autocomplete="tel" placeholder="70000000" value="${esc(pf.tel)}"></label>
- <button class="pri">${r.remarca?'Confirmar novo horário':'Confirmar agendamento'}</button></form>`;
+ return voltar+`<div class="cab"><h2>Revisa y confirma</h2></div>${r.erro?`<div class="aviso" role="alert">${esc(r.erro)}</div>`:''}
+ <div class="resumo"><dl><div><dt>Servicios</dt><dd>${esc(nomes(itens()))}</dd></div><div><dt>Profesional</dt><dd>${r.pro==='qualquer'?'Sin preferencia':esc(pro(r.pro).nome)}</dd></div><div><dt>Fecha</dt><dd>${ext(r.dia)}</dd></div><div><dt>Horario</dt><dd>${hm(r.ini)} a ${hm(r.ini+soma(itens(),'dur'))}</dd></div><div><dt>Total, se paga en el local</dt><dd>${preco(itens())}</dd></div></dl></div>
+ <form class="form" data-f="confirmar"><label>Nombre<input id="fn" name="nome" required autocomplete="name" value="${esc(pf.nome)}"></label><label>WhatsApp<input id="ft" name="tel" required type="tel" autocomplete="tel" placeholder="70000000" value="${esc(pf.tel)}"></label>
+ <button class="pri">${r.remarca?'Confirmar nuevo horario':'Confirmar reserva'}</button></form>`;
 }
 function tFeito(){
  const a=db.ags.find(x=>x.id===r.feito);
- return `<h2>Horário reservado</h2><p style="margin:8px 0 24px;font-size:18px">${ext(a.dia)}, às ${hm(a.ini)}, com ${esc(pro(a.pro).nome)}.</p>
- <p class="sub peq">Mensagem que o sistema final enviaria por WhatsApp (nada foi enviado):</p>
- <div class="zap">Olá, ${esc(a.cliente)}! Seu horário na ${esc(db.emp.nome)} está confirmado.
+ return `<h2>Horario reservado</h2><p style="margin:8px 0 24px;font-size:18px">${ext(a.dia)}, a las ${hm(a.ini)}, con ${esc(pro(a.pro).nome)}.</p>
+ <p class="sub peq">Mensaje que el sistema final enviaría por WhatsApp (no se envió nada):</p>
+ <div class="zap">¡Hola, ${esc(a.cliente)}! Tu cita en ${esc(db.emp.nome)} está confirmada.
 
 ${esc(nomes(a.itens))}
 ${ext(a.dia)}, ${hm(a.ini)}
-Com ${esc(pro(a.pro).nome)}
+Con ${esc(pro(a.pro).nome)}
 
-Para cancelar, avise com ${db.emp.cancelH}h de antecedência.</div>
- <div class="acoes">${r.balcao?`<button class="pri" data-a="modo" data-v="empresa">Voltar para a agenda</button>`:`<button class="pri" data-a="aba" data-v="meus">Ver meus agendamentos</button><button data-a="novo">Agendar outro</button>`}</div>`;
+Para cancelar, avisa con ${db.emp.cancelH}h de anticipación.</div>
+ <div class="acoes">${r.balcao?`<button class="pri" data-a="modo" data-v="empresa">Volver a la agenda</button>`:`<button class="pri" data-a="aba" data-v="meus">Ver mis citas</button><button data-a="novo">Reservar otra cita</button>`}</div>`;
 }
 const futuro=a=>a.dia>hoje()||(a.dia===hoje()&&a.ini>agora());
 const podeMudar=a=>data(a.dia).getTime()+a.ini*6e4-Date.now()>=db.emp.cancelH*36e5;
-const ST={confirmado:'Confirmado',concluido:'Concluído',cancelado:'Cancelado',faltou:'Não compareceu'};
+const ST={confirmado:'Confirmada',concluido:'Concluida',cancelado:'Cancelada',faltou:'No asistió'};
 function tMeus(){
  const l=db.ags.filter(a=>a.meu).sort((a,b)=>(a.dia+hm(a.ini)).localeCompare(b.dia+hm(b.ini)));
  const at=l.filter(a=>a.status==='confirmado'&&futuro(a)),ant=l.filter(a=>!at.includes(a)).reverse();
- const c=(a,x)=>`<div class="ag"><div><h3>${ext(a.dia)}, ${hm(a.ini)}</h3><p>${esc(nomes(a.itens))} com ${esc(pro(a.pro).nome)}</p><p class="sub">${preco(a.itens)} · ${ST[a.status]}</p></div>${x?podeMudar(a)?`<div class="acoes"><button data-a="remarcar" data-v="${a.id}">Remarcar</button><button class="perigo" data-a="cancelar" data-v="${a.id}">Cancelar</button></div>`:`<p class="sub peq">Faltam menos de ${db.emp.cancelH}h. Fale com a empresa para mudar.</p>`:''}</div>`;
- if(!l.length)return `<div class="vazio"><h2>Nenhum agendamento ainda</h2><p>Quando você reservar um horário, ele aparece aqui.</p><button class="pri" data-a="novo">Agendar agora</button></div>`;
- return `<div class="cab"><h2>Próximos</h2></div>${at.map(a=>c(a,1)).join('')||'<p class="sub">Nenhum horário marcado.</p>'}${ant.length?`<div class="cab" style="margin-top:32px"><h2>Histórico</h2></div>${ant.map(a=>c(a)).join('')}`:''}`;
+ const c=(a,x)=>`<div class="ag"><div><h3>${ext(a.dia)}, ${hm(a.ini)}</h3><p>${esc(nomes(a.itens))} con ${esc(pro(a.pro).nome)}</p><p class="sub">${preco(a.itens)} · ${ST[a.status]}</p></div>${x?podeMudar(a)?`<div class="acoes"><button data-a="remarcar" data-v="${a.id}">Reprogramar</button><button class="perigo" data-a="cancelar" data-v="${a.id}">Cancelar</button></div>`:`<p class="sub peq">Faltan menos de ${db.emp.cancelH}h. Comunícate con la empresa para cambiarla.</p>`:''}</div>`;
+ if(!l.length)return `<div class="vazio"><h2>Aún no tienes citas</h2><p>Cuando reserves un horario, aparecerá aquí.</p><button class="pri" data-a="novo">Reservar ahora</button></div>`;
+ return `<div class="cab"><h2>Próximas</h2></div>${at.map(a=>c(a,1)).join('')||'<p class="sub">No tienes citas programadas.</p>'}${ant.length?`<div class="cab" style="margin-top:32px"><h2>Historial</h2></div>${ant.map(a=>c(a)).join('')}`:''}`;
 }
-const tPerfil=()=>`<div class="cab"><h2>Seus dados</h2></div><form class="form" data-f="perfil"><label>Nome<input id="pn" name="nome" required value="${esc(db.perfil.nome)}"></label><label>WhatsApp<input id="pt" name="tel" type="tel" required value="${esc(db.perfil.tel)}"></label><button class="pri">Salvar</button><p class="sub peq">Usados para preencher o próximo agendamento. Ficam só neste navegador.</p></form>`;
+const tPerfil=()=>`<div class="cab"><h2>Tus datos</h2></div><form class="form" data-f="perfil"><label>Nombre<input id="pn" name="nome" required value="${esc(db.perfil.nome)}"></label><label>WhatsApp<input id="pt" name="tel" type="tel" required value="${esc(db.perfil.tel)}"></label><button class="pri">Guardar</button><p class="sub peq">Se usan para completar tu próxima reserva. Quedan solo en este navegador.</p></form>`;
 
 // ---------- telas da empresa ----------
 const PX=1.8;
@@ -287,37 +287,37 @@ function tAgenda(){
  const ini=Math.floor(Math.min(e.ini,...l.map(a=>a.ini))/60)*60,fim=Math.max(e.fim,...l.map(a=>a.fim));
  const hs=[];for(let h=ini;h<fim;h+=60)hs.push(h);
  const pos=(a,b)=>`top:${(a-ini)*PX}px;height:${(b-a)*PX}px`;
- return `<div class="cab"><h2>${ext(diaE)}</h2><div class="acoes"><button data-a="diaE" data-v="-1" aria-label="Dia anterior">‹</button><button data-a="diaE" data-v="0">Hoje</button><button data-a="diaE" data-v="1" aria-label="Próximo dia">›</button><button data-a="bloquear">Bloquear horário</button><button class="pri" data-a="balcao">Novo agendamento</button></div></div>
- <div class="nums"><div><b>${at.length}</b>agendamentos</div><div><b>${din(soma(val.flatMap(a=>a.itens),'preco'))}</b>previstos no dia</div><div><b>${at.filter(a=>a.status==='concluido').length}</b>concluídos</div></div>
- ${!aberto(diaE)&&!l.length?`<div class="vazio"><h3>Fechado neste dia</h3><p>Os dias de funcionamento ficam em Ajustes.</p></div>`:`<div class="rol"><div class="tl" style="--n:${ps.length};--h:${(fim-ini)*PX}px"><span></span>${ps.map(p=>`<h3>${esc(p.nome)}</h3>`).join('')}<div class="hr">${hs.map(h=>`<span style="top:${(h-ini)*PX}px">${hm(h)}</span>`).join('')}</div>${ps.map(p=>`<div class="col">${e.af>e.ai?`<div class="pausa" style="${pos(e.ai,e.af)}">Almoço</div>`:''}${l.filter(a=>a.pro===p.id).map(a=>`<button class="ev ${a.status}" data-a="ver" data-v="${a.id}" style="${pos(a.ini,a.fim)}">${hm(a.ini)} ${esc(a.status==='bloqueio'?a.motivo||'Bloqueado':a.cliente)}${a.fim-a.ini>=20?'<br>'+esc(nomes(a.itens)):''}</button>`).join('')}</div>`).join('')}</div></div>`}`;
+ return `<div class="cab"><h2>${ext(diaE)}</h2><div class="acoes"><button data-a="diaE" data-v="-1" aria-label="Día anterior">‹</button><button data-a="diaE" data-v="0">Hoy</button><button data-a="diaE" data-v="1" aria-label="Día siguiente">›</button><button data-a="bloquear">Bloquear horario</button><button class="pri" data-a="balcao">Nueva cita</button></div></div>
+ <div class="nums"><div><b>${at.length}</b>citas</div><div><b>${din(soma(val.flatMap(a=>a.itens),'preco'))}</b>previstos en el día</div><div><b>${at.filter(a=>a.status==='concluido').length}</b>concluidas</div></div>
+ ${!aberto(diaE)&&!l.length?`<div class="vazio"><h3>Cerrado este día</h3><p>Los días de atención están en Ajustes.</p></div>`:`<div class="rol"><div class="tl" style="--n:${ps.length};--h:${(fim-ini)*PX}px"><span></span>${ps.map(p=>`<h3>${esc(p.nome)}</h3>`).join('')}<div class="hr">${hs.map(h=>`<span style="top:${(h-ini)*PX}px">${hm(h)}</span>`).join('')}</div>${ps.map(p=>`<div class="col">${e.af>e.ai?`<div class="pausa" style="${pos(e.ai,e.af)}">Almuerzo</div>`:''}${l.filter(a=>a.pro===p.id).map(a=>`<button class="ev ${a.status}" data-a="ver" data-v="${a.id}" style="${pos(a.ini,a.fim)}">${hm(a.ini)} ${esc(a.status==='bloqueio'?a.motivo||'Bloqueado':a.cliente)}${a.fim-a.ini>=20?'<br>'+esc(nomes(a.itens)):''}</button>`).join('')}</div>`).join('')}</div></div>`}`;
 }
-const tServE=()=>`<div class="cab"><h2>Serviços</h2><button class="pri" data-a="editServ" data-v="">Novo serviço</button></div>${db.servicos.map(s=>`<div class="linha"><div><strong>${esc(s.nome)}</strong><div class="sub peq">${esc(s.cat)} · ${dur(s.dur)}${s.prov?' <span class="prov">(provisória)</span>':''} · ${esc(s.pros.map(i=>pro(i).nome).join(', '))}</div></div><b>${preco([s])}</b><label class="ck"><input type="checkbox" id="at-${s.id}" data-c="ativo" data-v="${s.id}" ${s.ativo?'checked':''}>Visível</label><button data-a="editServ" data-v="${s.id}" aria-label="Editar ${esc(s.nome)}">Editar</button></div>`).join('')}`;
+const tServE=()=>`<div class="cab"><h2>Servicios</h2><button class="pri" data-a="editServ" data-v="">Nuevo servicio</button></div>${db.servicos.map(s=>`<div class="linha"><div><strong>${esc(s.nome)}</strong><div class="sub peq">${esc(s.cat)} · ${dur(s.dur)}${s.prov?' <span class="prov">(provisoria)</span>':''} · ${esc(s.pros.map(i=>pro(i).nome).join(', '))}</div></div><b>${preco([s])}</b><label class="ck"><input type="checkbox" id="at-${s.id}" data-c="ativo" data-v="${s.id}" ${s.ativo?'checked':''}>Visible</label><button data-a="editServ" data-v="${s.id}" aria-label="Editar ${esc(s.nome)}">Editar</button></div>`).join('')}`;
 function tAjustes(){
  const e=db.emp;
- return `<div class="duas"><section><div class="cab"><h2>Funcionamento</h2></div><form class="form" data-f="ajustes"><label>Nome da empresa<input id="an" name="nome" required value="${esc(e.nome)}"></label>
- <div><strong>Dias abertos</strong><div style="display:flex;flex-wrap:wrap;gap:0 16px">${DS.map((d,i)=>`<label class="ck"><input type="checkbox" id="d${i}" name="dias" value="${i}" ${e.dias.includes(i)?'checked':''}>${d}</label>`).join('')}</div></div>
- <div class="duo">${[['ini','Abre'],['fim','Fecha'],['ai','Início do almoço'],['af','Fim do almoço']].map(([k,t])=>`<label>${t}<input id="a-${k}" type="time" name="${k}" required value="${hm(e[k])}"></label>`).join('')}</div>
- <label>Antecedência para cancelar, em horas<input id="ac" type="number" min="0" max="72" name="cancelH" required value="${e.cancelH}"></label><button class="pri">Salvar ajustes</button></form></section>
- <section><div class="cab"><h2>Equipe</h2></div>${db.pros.map(p=>`<div class="linha"><div><strong>${esc(p.nome)}</strong></div><label class="ck"><input type="checkbox" id="pr-${p.id}" data-c="proAtivo" data-v="${p.id}" ${p.ativo?'checked':''}>Recebe agendamentos</label></div>`).join('')}
- <form class="form" data-f="equipe" style="margin:18px 0 40px"><label>Novo profissional<input id="en" name="nome" required></label><button>Adicionar à equipe</button></form>
- <h3>Dados de exemplo</h3><p class="sub" style="margin:8px 0 12px">Apaga tudo o que foi feito no teste e volta ao início.</p><button class="perigo" data-a="resetar">Restaurar exemplo</button></section></div>`;
+ return `<div class="duas"><section><div class="cab"><h2>Horario de atención</h2></div><form class="form" data-f="ajustes"><label>Nombre de la empresa<input id="an" name="nome" required value="${esc(e.nome)}"></label>
+ <div><strong>Días de atención</strong><div style="display:flex;flex-wrap:wrap;gap:0 16px">${DS.map((d,i)=>`<label class="ck"><input type="checkbox" id="d${i}" name="dias" value="${i}" ${e.dias.includes(i)?'checked':''}>${d}</label>`).join('')}</div></div>
+ <div class="duo">${[['ini','Abre'],['fim','Cierra'],['ai','Inicio del almuerzo'],['af','Fin del almuerzo']].map(([k,t])=>`<label>${t}<input id="a-${k}" type="time" name="${k}" required value="${hm(e[k])}"></label>`).join('')}</div>
+ <label>Anticipación para cancelar, en horas<input id="ac" type="number" min="0" max="72" name="cancelH" required value="${e.cancelH}"></label><button class="pri">Guardar ajustes</button></form></section>
+ <section><div class="cab"><h2>Equipo</h2></div>${db.pros.map(p=>`<div class="linha"><div><strong>${esc(p.nome)}</strong></div><label class="ck"><input type="checkbox" id="pr-${p.id}" data-c="proAtivo" data-v="${p.id}" ${p.ativo?'checked':''}>Recibe citas</label></div>`).join('')}
+ <form class="form" data-f="equipe" style="margin:18px 0 40px"><label>Nuevo profesional<input id="en" name="nome" required></label><button>Agregar al equipo</button></form>
+ <h3>Datos de ejemplo</h3><p class="sub" style="margin:8px 0 12px">Borra todo lo hecho en la prueba y vuelve al inicio.</p><button class="perigo" data-a="resetar">Restaurar ejemplo</button></section></div>`;
 }
 
 // ---------- janelas ----------
 const dlg=$('#dlg');
 function abrir(h){dlg.innerHTML=h;dlg.showModal()}
-const fechar=`<button type="button" data-a="fechar">Fechar</button>`;
+const fechar=`<button type="button" data-a="fechar">Cerrar</button>`;
 function verAg(id){
  const a=db.ags.find(x=>x.id===id),bl=a.status==='bloqueio';
- abrir(`<h2 id="dt">${esc(bl?a.motivo||'Horário bloqueado':a.cliente)}</h2><p>${ext(a.dia)}, ${hm(a.ini)} às ${hm(a.fim)}, ${esc(pro(a.pro).nome)}</p>${bl?'':`<p>${esc(nomes(a.itens))}, ${preco(a.itens)}</p><p>${esc(a.tel)}</p><p class="sub">${ST[a.status]}</p>`}
- <div class="acoes" style="margin-top:20px">${bl?`<button class="perigo" data-a="st" data-v="${id}|cancelado">Remover bloqueio</button>`:a.status==='confirmado'?`<button class="pri" data-a="st" data-v="${id}|concluido">Concluir</button><button data-a="st" data-v="${id}|faltou">Não compareceu</button><button class="perigo" data-a="st" data-v="${id}|cancelado">Cancelar</button>`:`<button data-a="st" data-v="${id}|confirmado">Voltar para confirmado</button>`}${fechar}</div>`);
+ abrir(`<h2 id="dt">${esc(bl?a.motivo||'Horario bloqueado':a.cliente)}</h2><p>${ext(a.dia)}, ${hm(a.ini)} a ${hm(a.fim)}, ${esc(pro(a.pro).nome)}</p>${bl?'':`<p>${esc(nomes(a.itens))}, ${preco(a.itens)}</p><p>${esc(a.tel)}</p><p class="sub">${ST[a.status]}</p>`}
+ <div class="acoes" style="margin-top:20px">${bl?`<button class="perigo" data-a="st" data-v="${id}|cancelado">Quitar bloqueo</button>`:a.status==='confirmado'?`<button class="pri" data-a="st" data-v="${id}|concluido">Concluir</button><button data-a="st" data-v="${id}|faltou">No asistió</button><button class="perigo" data-a="st" data-v="${id}|cancelado">Cancelar</button>`:`<button data-a="st" data-v="${id}|confirmado">Volver a confirmada</button>`}${fechar}</div>`);
 }
 function dBloq(){
- abrir(`<h2 id="dt">Bloquear horário</h2><form class="form" data-f="bloqueio"><p id="be" class="perigo" role="alert"></p><label>Profissional<select id="bp" name="pro">${db.pros.filter(p=>p.ativo).map(p=>`<option value="${p.id}">${esc(p.nome)}</option>`).join('')}</select></label><label>Dia<input id="bd" type="date" name="dia" required value="${diaE}"></label><div class="duo"><label>Início<input id="bi" type="time" name="ini" required value="17:00"></label><label>Fim<input id="bf" type="time" name="fim" required value="18:00"></label></div><label>Motivo<input id="bm" name="motivo" placeholder="Consulta, folga, curso"></label><div class="acoes"><button class="pri">Bloquear</button>${fechar}</div></form>`);
+ abrir(`<h2 id="dt">Bloquear horario</h2><form class="form" data-f="bloqueio"><p id="be" class="perigo" role="alert"></p><label>Profesional<select id="bp" name="pro">${db.pros.filter(p=>p.ativo).map(p=>`<option value="${p.id}">${esc(p.nome)}</option>`).join('')}</select></label><label>Día<input id="bd" type="date" name="dia" required value="${diaE}"></label><div class="duo"><label>Inicio<input id="bi" type="time" name="ini" required value="17:00"></label><label>Fin<input id="bf" type="time" name="fim" required value="18:00"></label></div><label>Motivo<input id="bm" name="motivo" placeholder="Consulta, día libre, curso"></label><div class="acoes"><button class="pri">Bloquear</button>${fechar}</div></form>`);
 }
 function dServ(id){
  const s=db.servicos.find(x=>x.id===id)||{nome:'',cat:'Manos y pies',preco:'',dur:30,desc:'',pros:db.pros.map(p=>p.id)};
- abrir(`<h2 id="dt">${id?'Editar serviço':'Novo serviço'}</h2><form class="form" data-f="servico" data-v="${id}"><p id="se" class="perigo" role="alert"></p><label>Nome<input id="sn" name="nome" required value="${esc(s.nome)}"></label><label>Categoria<select id="sc" name="cat">${Object.keys(ICO).map(c=>`<option ${c===s.cat?'selected':''}>${c}</option>`).join('')}</select></label><div class="duo"><label>Preço (Bs.)<input id="sp" type="number" name="preco" min="0" step="0.01" required value="${s.preco}"></label><label>Duração (min)<input id="sd" type="number" name="dur" min="5" max="480" step="5" required value="${s.dur}"></label></div><label class="ck"><input type="checkbox" id="sf" name="desde" ${s.desde?'checked':''}>Preço "a partir de"</label><label>Descrição<textarea id="sx" name="desc" rows="2">${esc(s.desc)}</textarea></label><div><strong>Quem faz</strong>${db.pros.map(p=>`<label class="ck"><input type="checkbox" id="sq-${p.id}" name="pros" value="${p.id}" ${s.pros.includes(p.id)?'checked':''}>${esc(p.nome)}</label>`).join('')}</div><div class="acoes"><button class="pri">Salvar</button>${fechar}</div></form>`);
+ abrir(`<h2 id="dt">${id?'Editar servicio':'Nuevo servicio'}</h2><form class="form" data-f="servico" data-v="${id}"><p id="se" class="perigo" role="alert"></p><label>Nombre<input id="sn" name="nome" required value="${esc(s.nome)}"></label><label>Categoría<select id="sc" name="cat">${Object.keys(ICO).map(c=>`<option ${c===s.cat?'selected':''}>${c}</option>`).join('')}</select></label><div class="duo"><label>Precio (Bs.)<input id="sp" type="number" name="preco" min="0" step="0.01" required value="${s.preco}"></label><label>Duración (min)<input id="sd" type="number" name="dur" min="5" max="480" step="5" required value="${s.dur}"></label></div><label class="ck"><input type="checkbox" id="sf" name="desde" ${s.desde?'checked':''}>Precio "desde"</label><label>Descripción<textarea id="sx" name="desc" rows="2">${esc(s.desc)}</textarea></label><div><strong>Quién lo realiza</strong>${db.pros.map(p=>`<label class="ck"><input type="checkbox" id="sq-${p.id}" name="pros" value="${p.id}" ${s.pros.includes(p.id)?'checked':''}>${esc(p.nome)}</label>`).join('')}</div><div class="acoes"><button class="pri">Guardar</button>${fechar}</div></form>`);
 }
 
 // ---------- desenho ----------
@@ -325,11 +325,11 @@ let tt;function toast(t){$('#toast').textContent=t;clearTimeout(tt);tt=setTimeou
 function render(topo){
  const f=document.activeElement,fk=f&&f.dataset&&f.dataset.a?`[data-a="${f.dataset.a}"][data-v="${f.dataset.v}"]`:f&&f.id?'#'+f.id:'',sl=$('.dias')?.scrollLeft||0,ul=$('.sels ul'),us=ul?.scrollTop||0,un=ul?.children.length||0;
  const cl=modo==='cliente',e=db.emp;
- const ab=cl?[['agendar','Agendar'],['meus','Meus horários'],['perfil','Meus dados']]:[['agenda','Agenda'],['servicos','Serviços'],['ajustes','Ajustes']];
+ const ab=cl?[['agendar','Reservar'],['meus','Mis citas'],['perfil','Mis datos']]:[['agenda','Agenda'],['servicos','Servicios'],['ajustes','Ajustes']];
  const cur=cl?aba:abaE;
- const corpo=cl?(aba==='agendar'?(r.feito?tFeito():(r.balcao?'<p class="aviso">Agendamento feito pela empresa em nome do cliente.</p>':'')+passos()+[tServicos,tPro,tHora,tConfirma][r.passo-1]()):aba==='meus'?tMeus():tPerfil()):({agenda:tAgenda,servicos:tServE,ajustes:tAjustes})[abaE]();
- $('#app').innerHTML=`<div class="demo"><div class="w"><span>Ambiente de teste, não é o site oficial</span><div class="modo"><button data-a="modo" data-v="cliente" aria-pressed="${cl}">Visão do cliente</button><button data-a="modo" data-v="empresa" aria-pressed="${!cl}">Visão da empresa</button></div></div></div>
- ${cl?`<header class="topo"><h1 class="oculto">${esc(e.nome)}</h1><img src="imagens/biabela/site/capa.jpg" alt="Bia Bela Belleza & Spa"><p>${e.dias.map(i=>DS[i]).join(', ')}, das ${hm(e.ini)} às ${hm(e.fim)}</p></header>`:`<div class="emp"><div class="w"><img src="imagens/biabela/site/logo.png" alt="${esc(e.nome)}"></div></div>`}
+ const corpo=cl?(aba==='agendar'?(r.feito?tFeito():(r.balcao?'<p class="aviso">Cita creada por la empresa en nombre del cliente.</p>':'')+passos()+[tServicos,tPro,tHora,tConfirma][r.passo-1]()):aba==='meus'?tMeus():tPerfil()):({agenda:tAgenda,servicos:tServE,ajustes:tAjustes})[abaE]();
+ $('#app').innerHTML=`<div class="demo"><div class="w"><span>Sitio de prueba, no es la página oficial</span><div class="modo"><button data-a="modo" data-v="cliente" aria-pressed="${cl}">Vista del cliente</button><button data-a="modo" data-v="empresa" aria-pressed="${!cl}">Vista de la empresa</button></div></div></div>
+ ${cl?`<header class="topo"><h1 class="oculto">${esc(e.nome)}</h1><img src="imagens/biabela/site/capa.jpg" alt="Bia Bela Belleza & Spa"><p>${e.dias.map(i=>DS[i]).join(', ')}, de ${hm(e.ini)} a ${hm(e.fim)}</p></header>`:`<div class="emp"><div class="w"><img src="imagens/biabela/site/logo.png" alt="${esc(e.nome)}"></div></div>`}
  <nav class="abas"><div class="w">${ab.map(([k,n])=>`<button data-a="${cl?'aba':'abaE'}" data-v="${k}" ${k===cur?'aria-current="page"':''}>${n}</button>`).join('')}</div></nav><main class="w">${corpo}</main>`;
  if($('.dias'))$('.dias').scrollLeft=sl;
  const nl=$('.sels ul');if(nl)nl.scrollTop=nl.children.length>un?nl.scrollHeight:us;
@@ -356,15 +356,15 @@ const A={
  novo(){r=vazio();aba='agendar';render(1)},
  balcao(){r=vazio();r.balcao=true;r.dia=diaE;modo='cliente';aba='agendar';render(1)},
  remarcar(v){const a=db.ags.find(x=>x.id===v);r={...vazio(),remarca:v,pro:a.pro};aba='agendar';irPasso(3)},
- cancelar(v){abrir(`<h2 id="dt">Cancelar este horário?</h2><p>O horário volta a ficar livre para outros clientes.</p><div class="acoes" style="margin-top:20px"><button class="pri" data-a="st" data-v="${v}|cancelado">Cancelar horário</button><button data-a="fechar">Manter</button></div>`)},
- st(v){const [id,s]=v.split('|'),a=db.ags.find(x=>x.id===id);a.status=s;salvar();dlg.close();render();toast(s==='cancelado'?'Horário liberado.':'Agendamento atualizado.')},
+ cancelar(v){abrir(`<h2 id="dt">¿Cancelar esta cita?</h2><p>El horario quedará libre para otros clientes.</p><div class="acoes" style="margin-top:20px"><button class="pri" data-a="st" data-v="${v}|cancelado">Cancelar cita</button><button data-a="fechar">Mantener</button></div>`)},
+ st(v){const [id,s]=v.split('|'),a=db.ags.find(x=>x.id===id);a.status=s;salvar();dlg.close();render();toast(s==='cancelado'?'Horario liberado.':'Cita actualizada.')},
  diaE(v){diaE=+v?mais(diaE,+v):hoje();render()},
  ver:verAg,bloquear:dBloq,editServ:dServ,
  fechar(){dlg.close()},
- resetar(){abrir(`<h2 id="dt">Restaurar o exemplo?</h2><p>Os agendamentos e mudanças feitos no teste serão apagados.</p><div class="acoes" style="margin-top:20px"><button class="pri" data-a="resetOk">Apagar e restaurar</button><button data-a="fechar">Manter</button></div>`)},
- resetOk(){db=semente();salvar();r=vazio();diaE=hoje();dlg.close();render(1);toast('Exemplo restaurado.')}
+ resetar(){abrir(`<h2 id="dt">¿Restaurar el ejemplo?</h2><p>Se borrarán las citas y los cambios hechos en la prueba.</p><div class="acoes" style="margin-top:20px"><button class="pri" data-a="resetOk">Borrar y restaurar</button><button data-a="fechar">Mantener</button></div>`)},
+ resetOk(){db=semente();salvar();r=vazio();diaE=hoje();dlg.close();render(1);toast('Ejemplo restaurado.')}
 };
-const telOk=i=>{const n=i.value.replace(/\D/g,'').length;i.setCustomValidity(n>=8&&n<=13?'':'Informe o número com 8 dígitos ou com o código do país.');return i.reportValidity()};
+const telOk=i=>{const n=i.value.replace(/\D/g,'').length;i.setCustomValidity(n>=8&&n<=13?'':'Escribe el número con 8 dígitos o con el código del país.');return i.reportValidity()};
 const F={
  confirmar(f){
   if(!telOk(f.tel))return;
@@ -373,7 +373,7 @@ const F={
   const its=itens(),fim=r.ini+soma(its,'dur');
   const carga=p=>db.ags.filter(a=>a.pro===p.id&&a.dia===r.dia&&ocupa(a)).length;
   const p=candidatos().filter(x=>livre(x.id,r.dia,r.ini,fim,r.remarca)).sort((a,b)=>carga(a)-carga(b))[0];
-  if(!p){r.ini=null;irPasso(3);toast('Esse horário acabou de ser ocupado. Escolha outro.');return}
+  if(!p){r.ini=null;irPasso(3);toast('Ese horario acaba de ocuparse. Elige otro.');return}
   if(!r.balcao&&!r.remarca)db.perfil={nome,tel};
   const novo={pro:p.id,dia:r.dia,ini:r.ini,fim,cliente:nome,tel};
   if(r.remarca){Object.assign(db.ags.find(a=>a.id===r.remarca),novo);r.feito=r.remarca}
@@ -381,33 +381,33 @@ const F={
   if(r.balcao)diaE=r.dia;
   salvar();render(1);
  },
- perfil(f){if(!telOk(f.tel))return;db.perfil={nome:f.nome.value.trim(),tel:f.tel.value.trim()};salvar();toast('Dados salvos.')},
+ perfil(f){if(!telOk(f.tel))return;db.perfil={nome:f.nome.value.trim(),tel:f.tel.value.trim()};salvar();toast('Datos guardados.')},
  bloqueio(f){
   const ini=min(f.ini.value),fim=min(f.fim.value),dia=f.dia.value,p=f.pro.value;
-  if(fim<=ini)return $('#be').textContent='O fim precisa ser depois do início.';
+  if(fim<=ini)return $('#be').textContent='El fin debe ser después del inicio.';
   const c=db.ags.find(a=>a.pro===p&&a.dia===dia&&ocupa(a)&&ini<a.fim&&fim>a.ini);
-  if(c)return $('#be').textContent=`Já existe ${c.status==='bloqueio'?'um bloqueio':'atendimento de '+c.cliente} às ${hm(c.ini)}.`;
-  db.ags.push({id:novoId(),pro:p,dia,ini,fim,itens:[],motivo:f.motivo.value.trim(),status:'bloqueio'});diaE=dia;salvar();dlg.close();render();toast('Horário bloqueado.');
+  if(c)return $('#be').textContent=`Ya existe ${c.status==='bloqueio'?'un bloqueo':'una cita de '+c.cliente} a las ${hm(c.ini)}.`;
+  db.ags.push({id:novoId(),pro:p,dia,ini,fim,itens:[],motivo:f.motivo.value.trim(),status:'bloqueio'});diaE=dia;salvar();dlg.close();render();toast('Horario bloqueado.');
  },
  servico(f){
   const d=new FormData(f),pros=d.getAll('pros'),id=f.dataset.v;
-  if(!pros.length)return $('#se').textContent='Marque ao menos um profissional.';
+  if(!pros.length)return $('#se').textContent='Marca al menos un profesional.';
   const n={nome:d.get('nome').trim(),cat:d.get('cat'),preco:+d.get('preco'),dur:+d.get('dur'),desc:d.get('desc').trim(),pros,desde:d.has('desde'),prov:false};
   if(id)Object.assign(db.servicos.find(s=>s.id===id),n);else db.servicos.push({id:novoId(),ativo:true,...n});
-  r=vazio();salvar();dlg.close();render();toast('Serviço salvo.');
+  r=vazio();salvar();dlg.close();render();toast('Servicio guardado.');
  },
  ajustes(f){
   const d=new FormData(f),t=k=>min(d.get(k));
-  if(t('fim')<=t('ini')||t('af')<t('ai'))return toast('Confira os horários: o fim precisa ser depois do início.');
-  Object.assign(db.emp,{nome:d.get('nome').trim(),dias:d.getAll('dias').map(Number),ini:t('ini'),fim:t('fim'),ai:t('ai'),af:t('af'),cancelH:+d.get('cancelH')});r=vazio();salvar();render();toast('Ajustes salvos.');
+  if(t('fim')<=t('ini')||t('af')<t('ai'))return toast('Revisa los horarios: el fin debe ser después del inicio.');
+  Object.assign(db.emp,{nome:d.get('nome').trim(),dias:d.getAll('dias').map(Number),ini:t('ini'),fim:t('fim'),ai:t('ai'),af:t('af'),cancelH:+d.get('cancelH')});r=vazio();salvar();render();toast('Ajustes guardados.');
  },
- equipe(f){const id=novoId();db.pros.push({id,nome:f.nome.value.trim(),ativo:true});db.servicos.forEach(s=>s.pros.push(id));salvar();render();toast('Profissional adicionado, com todos os serviços.')}
+ equipe(f){const id=novoId();db.pros.push({id,nome:f.nome.value.trim(),ativo:true});db.servicos.forEach(s=>s.pros.push(id));salvar();render();toast('Profesional agregado, con todos los servicios.')}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v)});
 document.addEventListener('submit',e=>{e.preventDefault();F[e.target.dataset.f]?.(e.target)});
 document.addEventListener('input',e=>{if(e.target.type==='tel')e.target.setCustomValidity('')});
 document.addEventListener('change',e=>{const c=e.target.dataset.c,v=e.target.dataset.v;if(!c)return;
- if(c==='ativo'){db.servicos.find(s=>s.id===v).ativo=e.target.checked;r=vazio()}else{pro(v).ativo=e.target.checked;r=vazio()}salvar();toast('Alteração salva.')});
+ if(c==='ativo'){db.servicos.find(s=>s.id===v).ativo=e.target.checked;r=vazio()}else{pro(v).ativo=e.target.checked;r=vazio()}salvar();toast('Cambio guardado.')});
 addEventListener('storage',e=>{if(e.key===CHAVE&&!dlg.open&&!(modo==='cliente'&&(r.passo===4||aba==='perfil'))&&!(modo==='empresa'&&abaE==='ajustes')){carregar();render()}});
 render();
 }
